@@ -24,14 +24,21 @@
   unstage = reset HEAD --
   last = log -1 HEAD
   force-push = push origin +HEAD
+
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+
+{{- with lookPath "gh "}}
 [credential "https://github.com"]
-	helper = !/usr/bin/gh auth git-credential
+  helper =
+	helper = !{{ . }} auth git-credential
 [credential "https://gist.github.com"]
-	helper = !/usr/bin/gh auth git-credential
+  helper =
+	helper = !{{ . }} auth git-credential
+{{- end }}
+
 [init]
 	defaultBranch = main
