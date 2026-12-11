@@ -1,1 +1,7 @@
 [[ -s ~/.bashrc ]] && source ~/.bashrc
+# >>> Photon CLI >>>
+case ":$PATH:" in
+  *:'/home/null/.photon/bin':*) ;;
+  *) export PATH="$PATH":'/home/null/.photon/bin' ;;
+esac
+# <<< Photon CLI <<<
