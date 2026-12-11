@@ -116,3 +116,9 @@ fi
 export DOCKER_CLIENT_TIMEOUT=120
 export COMPOSE_HTTP_TIMEOUT=120
 
+# >>> Photon CLI >>>
+case ":$PATH:" in
+  *:'/home/null/.photon/bin':*) ;;
+  *) export PATH="$PATH":'/home/null/.photon/bin' ;;
+esac
+# <<< Photon CLI <<<
