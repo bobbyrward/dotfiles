@@ -1,4 +1,4 @@
-if type -q eza
+if command -q eza
     alias ls='eza -l --group-directories-first --icons=auto' # preferred listing
     alias la='eza -a --group-directories-first --icons=auto' # all files and dirs
     alias ll='eza -l --group-directories-first --icons=auto' # long format
